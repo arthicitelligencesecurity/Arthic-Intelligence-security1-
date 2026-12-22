@@ -1,0 +1,6 @@
+{
+  "name": "Arthic Intelligence Security",
+  "description": "Official corporate website for Arthic Intelligence Security & Labour Sourcing (OPC) Pvt. Ltd., providing security guard, warehouse labour, and facility support services across Kolkata and West Bengal since 2018.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
