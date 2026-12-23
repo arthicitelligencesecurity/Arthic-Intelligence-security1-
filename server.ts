@@ -84,64 +84,10 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
-  app.post('/api/chat', async (req, res) => {
-    try {
-      if (!process.env.GEMINI_API_KEY) {
-        return res.status(503).json({
-          error: 'Assistant service is not configured right now. Please call HR at 8910835709 or MD at 6291831385.',
-        });
-      }
-
-      const history = sanitizeHistory(req.body?.messages);
-      const userMessage = typeof req.body?.message === 'string' ? req.body.message.trim().slice(0, 1200) : '';
-
-      if (!userMessage) {
-        return res.status(400).json({ error: 'Please enter a message.' });
-      }
-
-      const transcript = history
-        .map((m) => `${m.role === 'user' ? 'Visitor' : 'Assistant'}: ${m.text}`)
-        .join('\n');
-
-      const promptInput = transcript
-        ? `Previous conversation:\n${transcript}\n\nVisitor: ${userMessage}\n\nRespond to the visitor's latest message directly.`
-        : userMessage;
-
-      const interaction = await ai.interactions.create({
-        model: 'gemini-helium',
-        input: promptInput,
-        system_instruction: COMPANY_SYSTEM_INSTRUCTION,
-        generation_config: { thinking_level: 'minimal' },
-        store: false,
-      });
-
-      const reply = interaction.output_text?.trim();
-      if (!reply) {
-        return res.status(502).json({
-          error: 'Could not generate a response right now. Please try again or reach us at 6291831385.',
-        });
-      }
-
-      return res.json({ reply });
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Unexpected server error';
-      console.error('Gemini chat error:', message);
-
-      if (message.includes('429') || message.includes('RESOURCE_EXHAUSTED')) {
-        return res.status(429).json({
-          error: 'The assistant is temporarily busy. Please try again shortly or call 8910835709.',
-        });
-      }
-      if (message.includes('API_KEY_INVALID') || message.includes('PERMISSION_DENIED')) {
-        return res.status(403).json({
-          error: 'Assistant configuration error. Please check your Gemini API key in Settings > Secrets.',
-        });
-      }
-
-      return res.status(500).json({
-        error: 'Unable to reach the assistant right now. Please try again or call 6291831385.',
-      });
-    }
+  app.post('/api/chat', async (_req, res) => {
+    return res.status(503).json({
+      error: 'This website is currently closed.',
+    });
   });
 
   const mpaAliases: Record<string, string> = {
